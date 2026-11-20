@@ -1,22 +1,22 @@
 // PlantDoc Service Worker — v2.0 (file d'attente hors-ligne)
-const CACHE_NAME = 'plantdoc-v2';
+const CACHE_NAME = 'plantdoc-v3';
 const BASE = '/plantdoc';
 
 // Assets statiques à mettre en cache à l'installation
 const STATIC_ASSETS = [
   `${BASE}/`,
   `${BASE}/diagnostic/new`,
-  `${BASE}/public/css/style.css`,
-  `${BASE}/public/css/redesign.css`,
-  `${BASE}/public/css/responsive.css`,
-  `${BASE}/public/css/pages.css`,
-  `${BASE}/public/js/offline-queue.js`,
-  `${BASE}/public/images/icon-192.png`,
-  `${BASE}/public/images/icon-512.png`,
-  `${BASE}/public/images/farmer-hero.jpg`,
-  `${BASE}/public/images/farmer-field.jpg`,
-  `${BASE}/public/images/cocoa.jpg`,
-  `${BASE}/public/images/tomato.jpg`,
+  `${BASE}/css/style.css`,
+  `${BASE}/css/redesign.css`,
+  `${BASE}/css/responsive.css`,
+  `${BASE}/css/pages.css`,
+  `${BASE}/js/offline-queue.js`,
+  `${BASE}/images/icon-192.png`,
+  `${BASE}/images/icon-512.png`,
+  `${BASE}/images/farmer-hero.jpg`,
+  `${BASE}/images/farmer-field.jpg`,
+  `${BASE}/images/cocoa.jpg`,
+  `${BASE}/images/tomato.jpg`,
   'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css',
   'https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap',
 ];

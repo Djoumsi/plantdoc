@@ -72,7 +72,7 @@
       for (const item of items) {
         try {
           const fd = new FormData();
-          fd.append('_csrf', item.csrf);
+          fd.append('_token', item.csrf);
           fd.append('photo', item.blob, item.filename);
           const res = await fetch(ENDPOINT, { method: 'POST', body: fd, credentials: 'same-origin' });
           if (res.ok || res.redirected) {
