@@ -51,8 +51,8 @@
 @endsection
 
 @push('scripts')
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<link rel="stylesheet" href="{{ asset('vendor/leaflet/leaflet.css') }}">
+<script src="{{ asset('vendor/leaflet/leaflet.js') }}"></script>
 @php
   $niveaux = ['FAIBLE' => 1, 'MOYEN' => 2, 'ELEVE' => 3];
   $points = $regions->map(fn ($r) => [
@@ -66,7 +66,17 @@
 (function () {
   const regions = @json($points);
   const map = L.map('map').setView([7.0, 12.0], 6);
-  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '© OpenStreetMap', maxZoom: 12 }).addTo(map);
+  const fond = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '© OpenStreetMap', maxZoom: 12 }).addTo(map);
+  // Hors ligne : pas de fond de carte, mais les régions restent cliquables.
+  fond.once('tileerror', () => {
+    document.getElementById('map').style.background = '#e8f5e9';
+    const note = L.control({ position: 'bottomleft' });
+    note.onAdd = () => Object.assign(document.createElement('div'), {
+      textContent: 'Fond de carte indisponible hors connexion — les cercles indiquent les régions.',
+      style: 'background:#fff;padding:6px 10px;border-radius:8px;font-size:12px;box-shadow:0 2px 8px rgba(0,0,0,.15)',
+    });
+    note.addTo(map);
+  });
   const couleurs = { 0: '#06d6a0', 1: '#06d6a0', 2: '#f4a261', 3: '#e63946' };
   const echapper = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   regions.forEach(r => {

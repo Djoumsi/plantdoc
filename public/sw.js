@@ -1,5 +1,5 @@
 // PlantDoc Service Worker — v2.0 (file d'attente hors-ligne)
-const CACHE_NAME = 'plantdoc-v3';
+const CACHE_NAME = 'plantdoc-v4';
 const BASE = '/plantdoc';
 
 // Assets statiques à mettre en cache à l'installation
@@ -17,8 +17,8 @@ const STATIC_ASSETS = [
   `${BASE}/images/farmer-field.jpg`,
   `${BASE}/images/cocoa.jpg`,
   `${BASE}/images/tomato.jpg`,
-  'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css',
-  'https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap',
+  `${BASE}/vendor/fontawesome/css/all.min.css`,
+  `${BASE}/vendor/fonts/inter.css`,
 ];
 
 // INSTALL — pré-cache des ressources statiques

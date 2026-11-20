@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <title>Fiche diagnostic #{{ $diag->id }} — PlantDoc</title>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="{{ asset('vendor/fontawesome/css/all.min.css') }}">
 <style>
   * { margin:0; padding:0; box-sizing:border-box; }
   body { font-family:'Segoe UI', Arial, sans-serif; color:#1b4332; background:#eef2f0; padding:24px; }

@@ -12,11 +12,21 @@ use App\Http\Controllers\ProfilController;
 use App\Http\Controllers\SuiviController;
 use App\Http\Controllers\TableauDeBordController;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Storage;
 
 /*
 | Tous les services sont accessibles sans compte : un visiteur est reconnu par un cookie
 | (middleware IdentifierVisiteur). Seuls le mot de passe et l'administration exigent un compte.
 */
+
+// Photos (storage/app/public) quand le lien public/storage n'existe pas :
+// PC de démonstration, clé USB… Avec le lien, Apache sert le fichier et cette route n'est pas appelée.
+Route::get('/storage/{chemin}', function (string $chemin) {
+    abort_if(str_contains($chemin, '..') || ! preg_match('#^(diagnostics|activites|traitements|articles)/[\w.-]+$#', $chemin), 404);
+    abort_unless(Storage::disk('public')->exists($chemin), 404);
+
+    return Storage::disk('public')->response($chemin, null, ['Cache-Control' => 'public, max-age=604800']);
+})->where('chemin', '.*')->name('photos');
 
 // Pages publiques
 Route::get('/', [AccueilController::class, 'index'])->name('accueil');

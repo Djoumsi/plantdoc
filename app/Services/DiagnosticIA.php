@@ -70,7 +70,7 @@ class DiagnosticIA
         return Http::withHeaders([
             'x-api-key' => $cle,
             'anthropic-version' => '2023-06-01',
-        ])->timeout(60)->withOptions(is_file($ca) ? ['verify' => $ca] : []);
+        ])->connectTimeout(5)->timeout(60)->withOptions(is_file($ca) ? ['verify' => $ca] : []);
     }
 
     private function requete(string $chemin): array

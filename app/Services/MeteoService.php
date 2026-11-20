@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Models\DonneeMeteo;
 use App\Models\Region;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use Throwable;
@@ -32,9 +33,14 @@ class MeteoService
         if ($region->latitude === null || $region->longitude === null) {
             return $dernier;
         }
+        // Après un échec (pas d'Internet…), on n'essaie plus pendant 15 min : les pages restent rapides.
+        $cleEchec = 'meteo-echec:'.$region->id;
+        if (Cache::has($cleEchec)) {
+            return $dernier;
+        }
 
         try {
-            $reponse = Http::timeout(8)
+            $reponse = Http::connectTimeout(3)->timeout(6)
                 ->withOptions(is_file($ca = storage_path('certs/cacert.pem')) ? ['verify' => $ca] : [])
                 ->get(config('services.open_meteo.url'), [
                     'latitude' => $region->latitude,
@@ -44,6 +50,7 @@ class MeteoService
                 ]);
         } catch (Throwable $e) {
             Log::warning('Open-Meteo injoignable', ['region' => $region->nom, 'message' => $e->getMessage()]);
+            Cache::put($cleEchec, true, now()->addMinutes(15));
 
             return $dernier;
         }
@@ -51,6 +58,7 @@ class MeteoService
         $actuel = $reponse->successful() ? $reponse->json('current') : null;
         if (! is_array($actuel)) {
             Log::warning('Open-Meteo en erreur', ['region' => $region->nom, 'status' => $reponse->status()]);
+            Cache::put($cleEchec, true, now()->addMinutes(15));
 
             return $dernier;
         }
